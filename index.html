@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CleanHouse – Home Cleaning Services</title>
+<meta name="claude:search" content="CleanHouse is a home cleaning service booking page. Pick a service or a 2 BHK or 3 BHK package, estimate the cost from room size, and book on WhatsApp. Styled like a hand-drawn blue ink dashboard, similar to Urban Company style home service apps.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#173b3a;--card:#20504b;--ink:#fff0cf;--soft:#c4d7b2;--line:#638c78;--ok:#365d3d;--okt:#e5edb8;--btn:#f28a32;--btnt:#382316;--bg:#102d30;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#173b3a;--card:#20504b;--ink:#fff0cf;--soft:#c4d7b2;--line:#638c78;--ok:#365d3d;--okt:#e5edb8;--btn:#f28a32;--btnt:#382316;--bg:#102d30}}
+:root[data-theme="dark"]{--paper:#173b3a;--card:#20504b;--ink:#fff0cf;--soft:#c4d7b2;--line:#638c78;--ok:#365d3d;--okt:#e5edb8;--btn:#f28a32;--btnt:#382316;--bg:#102d30}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px;scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 8% 10%,rgba(44,135,111,.42) 0,rgba(44,135,111,0) 34%),radial-gradient(ellipse at 92% 16%,rgba(64,103,111,.46) 0,rgba(64,103,111,0) 32%),radial-gradient(ellipse at 78% 92%,rgba(242,138,50,.20) 0,rgba(242,138,50,0) 34%),linear-gradient(135deg,#102d30 0%,#17413d 52%,#203e39 100%);background-attachment:fixed;color:var(--ink);font-family:Figtree,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.45}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--soft);outline-offset:2px}
+.app{max-width:1180px;margin:14px auto;padding:10px;display:grid;grid-template-columns:230px 1fr;gap:14px;background:linear-gradient(145deg,rgba(25,67,62,.98),rgba(20,54,54,.98));border:2px solid var(--line);border-radius:22px;box-shadow:0 18px 55px rgba(0,0,0,.28)}
+.box{border:2px solid var(--ink);border-radius:16px;background:var(--card);padding:12px}
+aside{border-right:2px solid var(--ink);padding-right:12px;display:flex;flex-direction:column;gap:10px}
+.logo{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:800;font-size:30px;line-height:1;padding:6px 4px}
+.logo small{display:block;font-family:Figtree,sans-serif;font-size:13px;color:var(--soft);margin-top:4px}
+nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;border:2px solid transparent;cursor:pointer}
+nav a:hover,nav a.on{border-color:var(--ink);background:var(--bg)}
+nav .ic{width:22px;text-align:center}
+.badge{margin-left:auto;border:2px solid var(--ink);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:13px}
+.help{margin-top:auto;text-align:center}
+.help b{display:block;font-size:20px}
+main{display:flex;flex-direction:column;gap:14px;min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1,h2,.price,.big,.res b,.svc b,.help b,.date,.btn{font-family:"Bricolage Grotesque",Figtree,sans-serif}
+h1{margin:0;font-size:30px;font-weight:600}
+header p{margin:0;font-style:italic;color:var(--soft)}
+h2{margin:0 0 10px;font-size:19px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{display:flex;align-items:center;gap:12px}
+.stat .big{font-size:34px;line-height:1}
+.stat .ic{font-size:34px}
+.head{display:flex;justify-content:space-between;align-items:center}
+.head a{color:var(--soft)}
+.stars{font-size:24px;letter-spacing:2px;background:linear-gradient(90deg,#f5b301 96%,var(--line) 96%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.rs{background:none;border:0;font-size:38px;line-height:1;cursor:pointer;color:var(--line);padding:0 2px}
+.rs.on{color:#f5b301}
+.svcs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.svc{border:2px solid var(--ink);border-radius:14px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.svc .ic{font-size:38px}
+.svc b{font-weight:600}
+.price{font-size:21px}
+.btn{display:inline-block;border:2px solid var(--ink);border-radius:20px;padding:3px 14px;background:transparent;color:var(--ink);font:inherit;cursor:pointer;margin-top:4px}
+.btn:hover{background:var(--btn);color:var(--btnt)}
+.btn.solid{background:var(--btn);color:var(--btnt)}
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pkg{display:flex;align-items:center;gap:14px}
+.pkg .ic{font-size:64px}
+.pkg small{display:block;color:var(--soft)}
+.row2{display:grid;grid-template-columns:1fr;gap:14px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;color:var(--soft);font-size:15px}
+input[type=date]{color-scheme:dark;min-height:42px}
+select option{background:#173b3a;color:#fff0cf}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:6px 8px;margin-top:3px}
+.res{border-left:2px dashed var(--line);padding-left:12px;text-align:center;grid-column:1/-1;display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;border-left:0;border-top:2px dashed var(--line);padding:10px 0 0}
+.res b{display:block;font-size:30px;font-weight:400}
+.bk{display:flex;gap:14px;align-items:center}
+.date{border:2px solid var(--ink);border-radius:12px;padding:6px 14px;text-align:center;font-size:22px;line-height:1}
+.date small{display:block;font-size:15px}
+.tag{background:var(--ok);color:var(--okt);border-radius:12px;padding:1px 12px;font-size:15px}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cta h2{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:800;font-size:28px;margin:0}
+.cta p{margin:0;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--btn);color:var(--btnt);padding:10px 18px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90%}
+.toast.show{opacity:1}
+@media(max-width:980px){.svcs{grid-template-columns:repeat(3,1fr)}.row2,.pk{grid-template-columns:1fr}}
+@media(max-width:760px){.app{grid-template-columns:1fr;margin:0;border-radius:0;border-width:0}aside{border-right:0;border-bottom:2px solid var(--ink);padding:0 0 10px}nav{display:flex;overflow-x:auto;gap:4px}nav a{white-space:nowrap}.help{display:none}.stats{grid-template-columns:1fr}h1{font-size:28px}}
+@media(max-width:480px){.svcs{grid-template-columns:repeat(2,1fr)}.calc{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="app" id="top">
+<aside>
+  <div class="logo">🏠 Clean House<small>Clean Home. Happy You!</small></div>
+  <nav>
+    <a class="on" href="#top"><span class="ic">🏠</span>Dashboard</a>
+    <a href="#services"><span class="ic">⭐</span>Our Services</a>
+    <a href="#packages"><span class="ic">🏡</span>Home Packages</a>
+    <a href="#calculator"><span class="ic">🧮</span>Cost Calculator</a>
+    <a href="#" data-soon="Wallet is coming soon. Book on WhatsApp for now."><span class="ic">👛</span>Wallet</a>
+    <a href="#" data-soon="No new notifications. We will message you on WhatsApp."><span class="ic">🔔</span>Notifications<span class="badge">2</span></a>
+  </nav>
+  <div class="box help">Need Help?<b>Call Us</b><a href="tel:+919361311104"><b>+91 93613 11104</b></a></div>
+</aside>
+
+<main>
+  <header>
+    <div><h1>Hello, User! ☺</h1><p>A clean home is a happy home!</p></div>
+    <span title="Account">🔔 &nbsp;👤 User</span>
+  </header>
+
+  <input id="loc" type="hidden">
+
+  <section class="stats">
+    <div class="box stat"><span class="ic">🏠</span><div><span class="big">0</span> Total Bookings</div></div>
+    <div class="box stat"><span class="ic">✅</span><div><span class="big">0</span> Completed Services</div></div>
+  </section>
+
+  <section class="box" id="when">
+    <h2>📅 Choose Date &amp; Time</h2>
+    <div class="calc">
+      <div><label for="bdate">Date</label><input id="bdate" type="date"></div>
+      <div><label for="btime">Time</label>
+        <select id="btime">
+          <option value="">Select a time</option>
+          <option>8:00 AM – 10:00 AM</option>
+          <option>10:00 AM – 12:00 PM</option>
+          <option>12:00 PM – 2:00 PM</option>
+          <option>2:00 PM – 4:00 PM</option>
+          <option>4:00 PM – 6:00 PM</option>
+        </select></div>
+    </div>
+  </section>
+
+  <section class="box" id="services">
+    <div class="head"><h2>✨ Our Cleaning Services</h2></div>
+    <div class="svcs">
+      <div class="svc"><span class="ic">🧹</span><b>Home Cleaning</b><span class="price">₹499</span><a class="btn wa" data-s="Home Cleaning (₹499)">Book Now</a></div>
+      <div class="svc"><span class="ic">🛋️</span><b>Deep Cleaning</b><span class="price">₹1,499</span><a class="btn wa" data-s="Deep Cleaning (₹1,499)">Book Now</a></div>
+      <div class="svc"><span class="ic">🍳</span><b>Kitchen Cleaning</b><span class="price">₹699</span><a class="btn wa" data-s="Kitchen Cleaning (₹699)">Book Now</a></div>
+      <div class="svc"><span class="ic">🛁</span><b>Bathroom Cleaning</b><span class="price">₹399</span><a class="btn wa" data-s="Bathroom Cleaning (₹399)">Book Now</a></div>
+      <div class="svc"><span class="ic">🪟</span><b>Window Cleaning</b><span class="price">₹299</span><a class="btn wa" data-s="Window Cleaning (₹299)">Book Now</a></div>
+      <div class="svc"><span class="ic">🧽</span><b>Floor Cleaning</b><span class="price">₹599</span><a class="btn wa" data-s="Floor Cleaning (₹599)">Book Now</a></div>
+    </div>
+  </section>
+
+  <section class="box" id="packages">
+    <h2>🏠 Complete Home Cleaning Packages</h2>
+    <div class="pk">
+      <div class="box pkg"><span class="ic">🏡</span><div><b>2 BHK Home Cleaning</b><small>2 Bedrooms + Hall + Kitchen + Bathrooms</small><span class="price">₹5,000</span> / package<br><a class="btn wa" data-s="2 BHK Home Cleaning package (₹5,000)">Book Now</a></div></div>
+      <div class="box pkg"><span class="ic">🏘️</span><div><b>3 BHK Home Cleaning</b><small>3 Bedrooms + Hall + Kitchen + Bathrooms</small><span class="price">₹7,000</span> / package<br><a class="btn wa" data-s="3 BHK Home Cleaning package (₹7,000)">Book Now</a></div></div>
+    </div>
+  </section>
+
+  <div class="row2">
+    <section class="box" id="calculator">
+      <h2>📐 Room Measurement &amp; Cost Calculator</h2>
+      <div class="calc">
+        <div><label for="len">Room Length (ft)</label><input id="len" type="number" min="0" inputmode="decimal" placeholder="e.g. 12"></div>
+        <div><label for="wid">Room Width (ft)</label><input id="wid" type="number" min="0" inputmode="decimal" placeholder="e.g. 10"></div>
+        <div style="grid-column:1/-1"><label for="typ">Cleaning Type</label>
+          <select id="typ">
+            <option value="4">Home Cleaning (₹4 / sq.ft)</option>
+            <option value="9">Deep Cleaning (₹9 / sq.ft)</option>
+            <option value="6">Kitchen Cleaning (₹6 / sq.ft)</option>
+            <option value="5">Bathroom Cleaning (₹5 / sq.ft)</option>
+            <option value="3">Window Cleaning (₹3 / sq.ft)</option>
+            <option value="4">Floor Cleaning (₹4 / sq.ft)</option>
+          </select></div>
+        <div class="res"><div>Total Area<b id="area">0 sq.ft</b></div><div>Estimated Amount<b id="amt">₹0</b></div></div>
+        <div style="grid-column:1/-1"><button class="btn solid" id="calc" type="button">Calculate Amount</button> <a class="btn wa" id="calcwa" data-s="a cleaning quote">Book this on WhatsApp</a></div>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="box" id="rate">
+    <h2>⭐ Rate Our Service</h2>
+    <div id="rstars" role="radiogroup" aria-label="Rating" style="display:flex;gap:4px"></div>
+    <p id="rlabel" style="margin:6px 0;color:var(--soft)">Tap a star to rate your cleaning.</p>
+    <label for="rname">Your name (optional)</label><input id="rname" type="text" placeholder="Your name">
+    <label for="rloc" style="margin-top:8px">Your location (optional)</label><input id="rloc" type="text" placeholder="House no, street, area, city, pincode" autocomplete="street-address">
+    <label for="rcom" style="margin-top:8px">Comment (optional)</label><input id="rcom" type="text" placeholder="Tell us about your cleaning">
+    <a class="btn solid" id="rsend" style="margin-top:10px">Send Rating on WhatsApp</a>
+  </section>
+
+  <section class="box cta">
+    <div><h2>Let Us Handle the Cleaning!</h2><p>Enjoy a fresh, clean and healthy home.</p></div>
+    <a class="btn solid wa" data-s="a cleaning service">Book Now on WhatsApp</a>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var NUM="919361311104";
+var LOC=document.getElementById("loc");
+function link(s){var l=LOC&&LOC.value.trim();return "https://wa.me/"+NUM+"?text="+encodeURIComponent("Hello CleanHouse! I would like to book "+s+"."+(l?" My location: "+l+".":"")+when());}
+function when(){var d=document.getElementById("bdate").value,t=document.getElementById("btime").value;if(!d||!t)return " Please share the available dates and timings.";return " Date: "+d.split("-").reverse().join("/")+". Time: "+t+". Please confirm.";}
+function refresh(){document.querySelectorAll(".wa").forEach(function(a){a.href=link(a.dataset.s);a.target="_blank";a.rel="noopener";});}
+refresh();
+var t=document.getElementById("toast"),tm;
+function toast(m){t.textContent=m;t.classList.add("show");clearTimeout(tm);tm=setTimeout(function(){t.classList.remove("show")},2800);}
+document.querySelectorAll("[data-soon]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();toast(a.dataset.soon);});});
+var L=document.getElementById("len"),W=document.getElementById("wid"),T=document.getElementById("typ"),
+    A=document.getElementById("area"),M=document.getElementById("amt"),C=document.getElementById("calcwa");
+function calc(){
+  var l=parseFloat(L.value)||0,w=parseFloat(W.value)||0,a=Math.round(l*w*100)/100,rate=+T.value;
+  var amt=Math.round(a*rate);
+  A.textContent=a+" sq.ft";M.textContent="₹"+amt.toLocaleString("en-IN");
+  var name=T.options[T.selectedIndex].text.split(" (")[0];
+  C.href=link(name+" for a room of "+l+" x "+w+" ft ("+a+" sq.ft), estimated at ₹"+amt.toLocaleString("en-IN"));
+}
+document.getElementById("calc").addEventListener("click",calc);
+var BD=document.getElementById("bdate"),BT=document.getElementById("btime");
+function today(){var n=new Date();return new Date(n-n.getTimezoneOffset()*60000).toISOString().slice(0,10);}
+function slots(){BD.min=today();}
+function whenChanged(){slots();locChanged();}
+BD.addEventListener("input",whenChanged);BT.addEventListener("change",whenChanged);slots();
+document.querySelectorAll(".wa").forEach(function(a){a.addEventListener("click",function(e){slots();if(!BD.value||BD.value<today()||!BT.value){e.preventDefault();toast("Please choose a date and time first.");document.getElementById("when").scrollIntoView();return;}locChanged();});});
+function locChanged(){refresh();if(L.value&&W.value)calc();if(typeof RLOC!=="undefined"&&RLOC){if(RLOC.value!==LOC.value)RLOC.value=LOC.value;upd();}}
+LOC.addEventListener("input",locChanged);
+[L,W,T].forEach(function(e){e.addEventListener("input",calc)});
+var RLOC=document.getElementById("rloc");var rate=0,RS=document.getElementById("rstars"),RL=document.getElementById("rlabel"),RN=document.getElementById("rname"),RC=document.getElementById("rcom"),RB=document.getElementById("rsend");
+var words=["","Poor","Fair","Good","Very good","Excellent"];
+for(var i=1;i<=5;i++){(function(n){var b=document.createElement("button");b.type="button";b.className="rs";b.textContent="\u2605";b.setAttribute("role","radio");b.setAttribute("aria-label",n+" star"+(n>1?"s":""));b.addEventListener("click",function(){rate=n;draw();});RS.appendChild(b);})(i);}
+function draw(){[].forEach.call(RS.children,function(b,k){b.classList.toggle("on",k<rate);b.setAttribute("aria-checked",k===rate-1);});RL.textContent=rate?rate+" / 5 \u2013 "+words[rate]:"Tap a star to rate your cleaning.";upd();}
+function upd(){var m="Hello CleanHouse! My rating for your service: "+(rate||"not selected")+" / 5 stars."+(RC.value?" Comment: "+RC.value+".":"")+(RLOC.value.trim()?" Location: "+RLOC.value.trim()+".":"")+(RN.value?" - "+RN.value:"");RB.href="https://wa.me/"+NUM+"?text="+encodeURIComponent(m);RB.target="_blank";RB.rel="noopener";}
+RN.addEventListener("input",upd);RLOC.value=LOC.value;RLOC.addEventListener("input",function(){LOC.value=RLOC.value;locChanged();});RC.addEventListener("input",upd);RB.addEventListener("click",function(e){if(!rate){e.preventDefault();toast("Please tap a star first.");}});upd();
+</script>
+</body>
+</html>
